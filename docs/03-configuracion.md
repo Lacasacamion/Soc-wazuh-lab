@@ -198,7 +198,7 @@ Ya instalado e integrado en [02 - Instalación](02-instalacion.md#7-integración
 - Falla un inicio de sesión a propósito y busca el evento `4625` en el dashboard.
 - Ejecuta `powershell -Command "Write-Output prueba"` y busca el evento `4104` y el evento de creación de proceso de Sysmon.
 
-> 📸 Captura sugerida: `docs/img/03-eventos-windows.png`
+> Captura : `docs/img/03-eventos-windows.png`
 
 ## 6. Monitoreo de integridad de archivos (FIM)
 
@@ -229,7 +229,7 @@ sudo rm /root/prueba-fim.txt
 
 Deben aparecer tres alertas (creado, modificado, eliminado) en **File Integrity Monitoring**.
 
-> 📸 Captura sugerida: `docs/img/03-fim-alertas.png`
+> Captura : `docs/img/03-fim-alertas.png`
 
 ## 7. Reglas y decoders personalizados
 
@@ -287,7 +287,7 @@ sudo systemctl restart wazuh-manager
 sudo tail -n 30 /var/ossec/logs/ossec.log    # buscar errores de sintaxis en las reglas
 ```
 
-> 📸 Captura sugerida: `docs/img/03-wazuh-logtest.png`
+> Captura : `docs/img/03-wazuh-logtest.png`
 
 ## 8. Suricata: reglas locales
 
@@ -350,7 +350,7 @@ Estos módulos vienen con el despliegue y conviene revisarlos en el dashboard:
 | **MITRE ATT&CK** | Muestra las alertas organizadas por táctica y técnica, útil para el informe de cada caso |
 | **Threat Hunting / Events** | Búsqueda y filtrado de eventos para el análisis de incidentes |
 
-> 📸 Captura sugerida: `docs/img/03-modulos-dashboard.png`
+> Captura : `docs/img/03-modulos-dashboard-linux-endpoint.png` , `docs/img/03-modulos-dashboard-win-endpoint.png`
 
 ## 11. Gestión de la configuración en el repositorio
 
