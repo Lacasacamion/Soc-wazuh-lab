@@ -1,0 +1,172 @@
+[
+  {
+    "timestamp": "2026-11-28T16:54:19.676845-0500",
+    "flow_id": 936704432238308,
+    "in_iface": "enp0s8",
+    "event_type": "alert",
+    "src_ip": "192.168.56.40",
+    "src_port": 42503,
+    "dest_ip": "192.168.56.30",
+    "dest_port": 199,
+    "proto": "TCP",
+    "ip_v": 4,
+    "pkt_src": "wire/pcap",
+    "alert": {
+      "action": "allowed",
+      "gid": 1,
+      "signature_id": 9999991,
+      "rev": 1,
+      "signature": "ET SCAN Possible Nmap SYN Scan Detected",
+      "category": "",
+      "severity": 3
+    },
+    "direction": "to_server",
+    "flow": {
+      "pkts_toserver": 1,
+      "pkts_toclient": 0,
+      "bytes_toserver": 60,
+      "bytes_toclient": 0,
+      "start": "2026-11-28T16:54:19.676845-0500",
+      "src_ip": "192.168.56.40",
+      "dest_ip": "192.168.56.30",
+      "src_port": 42503,
+      "dest_port": 199
+    }
+  },
+  {
+    "timestamp": "2026-11-28T16:54:19.677948-0500",
+    "flow_id": 941440622431670,
+    "in_iface": "enp0s8",
+    "event_type": "alert",
+    "src_ip": "192.168.56.40",
+    "src_port": 42503,
+    "dest_ip": "192.168.56.30",
+    "dest_port": 1723,
+    "proto": "TCP",
+    "ip_v": 4,
+    "pkt_src": "wire/pcap",
+    "alert": {
+      "action": "allowed",
+      "gid": 1,
+      "signature_id": 9000001,
+      "rev": 1,
+      "signature": "LAB - Posible escaneo SYN interno",
+      "category": "",
+      "severity": 3
+    },
+    "direction": "to_server",
+    "flow": {
+      "pkts_toserver": 1,
+      "pkts_toclient": 0,
+      "bytes_toserver": 60,
+      "bytes_toclient": 0,
+      "start": "2026-11-28T16:54:19.677948-0500",
+      "src_ip": "192.168.56.40",
+      "dest_ip": "192.168.56.30",
+      "src_port": 42503,
+      "dest_port": 1723
+    }
+  },
+  {
+    "timestamp": "2026-11-28T16:54:19.684083-0500",
+    "flow_id": 967789726665596,
+    "in_iface": "enp0s8",
+    "event_type": "alert",
+    "src_ip": "192.168.56.40",
+    "src_port": 42503,
+    "dest_ip": "192.168.56.30",
+    "dest_port": 30413,
+    "proto": "TCP",
+    "ip_v": 4,
+    "pkt_src": "wire/pcap",
+    "alert": {
+      "action": "allowed",
+      "gid": 1,
+      "signature_id": 9000001,
+      "rev": 1,
+      "signature": "LAB - Posible escaneo SYN interno",
+      "category": "",
+      "severity": 3
+    },
+    "direction": "to_server",
+    "flow": {
+      "pkts_toserver": 1,
+      "pkts_toclient": 0,
+      "bytes_toserver": 60,
+      "bytes_toclient": 0,
+      "start": "2026-11-28T16:54:19.684083-0500",
+      "src_ip": "192.168.56.40",
+      "dest_ip": "192.168.56.30",
+      "src_port": 42503,
+      "dest_port": 30413
+    }
+  },
+  {
+    "timestamp": "2026-11-28T16:54:19.684648-0500",
+    "flow_id": 970216273849233,
+    "in_iface": "enp0s8",
+    "event_type": "alert",
+    "src_ip": "192.168.56.40",
+    "src_port": 42503,
+    "dest_ip": "192.168.56.30",
+    "dest_port": 39062,
+    "proto": "TCP",
+    "ip_v": 4,
+    "pkt_src": "wire/pcap",
+    "alert": {
+      "action": "allowed",
+      "gid": 1,
+      "signature_id": 9000001,
+      "rev": 1,
+      "signature": "LAB - Posible escaneo SYN interno",
+      "category": "",
+      "severity": 3
+    },
+    "direction": "to_server",
+    "flow": {
+      "pkts_toserver": 1,
+      "pkts_toclient": 0,
+      "bytes_toserver": 60,
+      "bytes_toclient": 0,
+      "start": "2026-11-28T16:54:19.684648-0500",
+      "src_ip": "192.168.56.40",
+      "dest_ip": "192.168.56.30",
+      "src_port": 42503,
+      "dest_port": 39062
+    }
+  },
+  {
+    "timestamp": "2026-11-28T16:54:19.689132-0500",
+    "flow_id": 989478656604894,
+    "in_iface": "enp0s8",
+    "event_type": "alert",
+    "src_ip": "192.168.56.40",
+    "src_port": 42503,
+    "dest_ip": "192.168.56.30",
+    "dest_port": 40999,
+    "proto": "TCP",
+    "ip_v": 4,
+    "pkt_src": "wire/pcap",
+    "alert": {
+      "action": "allowed",
+      "gid": 1,
+      "signature_id": 9000001,
+      "rev": 1,
+      "signature": "LAB - Posible escaneo SYN interno",
+      "category": "",
+      "severity": 3
+    },
+    "direction": "to_server",
+    "flow": {
+      "pkts_toserver": 1,
+      "pkts_toclient": 0,
+      "bytes_toserver": 60,
+      "bytes_toclient": 0,
+      "start": "2026-11-28T16:54:19.689132-0500",
+      "src_ip": "192.168.56.40",
+      "dest_ip": "192.168.56.30",
+      "src_port": 42503,
+      "dest_port": 40999
+    }
+  }
+]

@@ -6,26 +6,25 @@
 |---|---|
 | **ID** | UC-02 |
 | **Nivel** | Básico |
-| **Fecha de ejecución** | [AAAA-MM-DD] |
-| **Táctica MITRE ATT&CK** | Reconnaissance (TA0043) / Discovery (TA0007) |
+| **Fecha de ejecución** | 2026-11-28 |
+| **Táctica MITRE ATT&CK** | Discovery (TA0007) |
 | **Técnica(s) MITRE ATT&CK** | [T1046 - Network Service Discovery](https://attack.mitre.org/techniques/T1046/) |
 | **Máquina atacante** | kali-attacker - 192.168.56.40 |
 | **Máquina objetivo** | linux-endpoint - 192.168.56.30 |
 | **Herramientas** | Nmap |
-| **Reglas que detectan** | Suricata: reglas locales de escaneo interno (ver [05 - Troubleshooting, incidencia 5](../../docs/05-troubleshooting.md#5-supresión-de-alertas-internas-en-reglas-predeterminadas-de-suricata)) · Wazuh: alerta derivada de `eve.json` |
-| **Resultado de la detección** | [Completar: Detectado / Detectado parcialmente / No detectado] |
-| **Informe de incidente** | [IR-002](../../incident-reports/IR-002-escaneo-nmap.md) (crear solo si el hallazgo lo amerita; ver sección 7 de [06 - Guía de simulación](../../docs/06-guia-simulacion-validacion.md)) |
+| **Reglas que detectan** | Suricata: SIDs locales `9000001`, `9000002`, `9999991`, `9999992` · Wazuh: ingesta de `eve.json` (grupo `suricata`) |
+| **Resultado de la detección** | Detectado |
+| **Informe de incidente** | No requerido |
 
 ## 1. Objetivo
 
-Validar que Suricata detecta un escaneo de puertos (TCP SYN y, opcionalmente, ICMP) ejecutado dentro de la misma subred del laboratorio, usando las reglas locales creadas específicamente para tráfico interno, y que esas alertas llegan correctamente a Wazuh a través de `eve.json`.
+Validar que Suricata detecta un escaneo de puertos TCP SYN y un barrido ICMP ejecutados dentro de la misma subred interna del laboratorio (`HOME_NET → HOME_NET`), usando las reglas locales creadas específicamente para tráfico interno, y que esas alertas llegan e indexan correctamente en Wazuh a través de `/var/log/suricata/eve.json`.
 
-Este caso es, a la vez, la **prueba de validación** de la incidencia documentada en [05 - Troubleshooting](../../docs/05-troubleshooting.md): confirma que la solución aplicada (reglas locales para `HOME_NET → HOME_NET`) realmente funciona en la práctica.
+Este caso valida en la práctica la solución aplicada a la supresión de alertas internas documentada en [05 - Troubleshooting](../../docs/05-troubleshooting.md).
 
 ## 2. Escenario
 
-El atacante (`kali-attacker`), ya dentro de la red del laboratorio, realiza un reconocimiento activo de `linux-endpoint` para identificar qué puertos y servicios están disponibles antes de intentar explotarlos. Este es típicamente el paso previo a un ataque dirigido: en una intrusión real, el reconocimiento de red casi siempre precede a la explotación. Es un buen segundo caso porque pone a prueba la integración con Suricata y el ajuste específico que se hizo sobre las reglas comunitarias (que, por defecto, ignoran el tráfico interno).
-
+El atacante (`kali-attacker`, `192.168.56.40`), ubicado dentro de la red interna del laboratorio (`192.168.56.0/24`), ejecuta un reconocimiento activo contra `linux-endpoint` (`192.168.56.30`) para descubrir puertos abiertos, versiones de servicios y disponibilidad del host antes de intentar una fase de explotación.
 ## 3. Prerrequisitos
 
 - [ ] Snapshot de las VMs tomado antes de la prueba (`pre-UC-02-AAAA-MM-DD`)
@@ -38,31 +37,35 @@ El atacante (`kali-attacker`), ya dentro de la red del laboratorio, realiza un r
 
 ## 4. Ejecución del ataque
 
-**Hora de inicio:** `[HH:MM:SS]` · **Hora de fin:** `[HH:MM:SS]`
+**Ventana de ejecuciones:**
+- **Corrida 1 (escaneo SYN completo):** inicio `16:46:27` · fin `16:46:45` (`17.75 s`)
+- **Corrida 2 (enumeración de versiones + ICMP):** inicio `16:52:49` · fin `16:53:00`
+- **Corrida 3 (verificación de captura en `eve.json`):** inicio `16:54:19`
 
-### 4.1 Escaneo SYN de puertos comunes
+### 4.1 Corrida 1 — Escaneo SYN de puertos comunes
 
 ```bash
-sudo nmap -sS -p- --min-rate 1000 192.168.56.30
+date; sudo nmap -sS -p- --min-rate 1000 192.168.56.30; date
 ```
 
-- `-sS`: escaneo SYN (semiabierto, el más común y el que suele activar las reglas de reconocimiento).
+- `-sS`: escaneo TCP SYN semiabierto.
 - `-p-`: escanea los 65535 puertos.
-- `--min-rate 1000`: acelera el escaneo, generando un volumen de paquetes claramente anómalo en poco tiempo.
+- `--min-rate 1000`: tasa mínima de 1,000 paquetes por segundo.
 
-### 4.2 Detección de servicios y versión (opcional, amplía la superficie de evidencia)
-
-```bash
-sudo nmap -sV -sC -p 22,80 192.168.56.30
-```
-
-### 4.3 Barrido ICMP (opcional, para la regla de ICMP interno)
+### 4.2 Corrida 2 — Detección de servicios, versiones y barrido ICMP
 
 ```bash
-ping -c 10 192.168.56.30
+date; sudo nmap -sV -sC -p 22,80 192.168.56.30; ping -c 10 192.168.56.30; date
 ```
 
-**Resultado del ataque:** [Completar: lista de puertos abiertos encontrados, servicios identificados y si el escaneo se completó sin bloqueos]
+### 4.2 Corrida 2 — Detección de servicios, versiones y barrido ICMP
+
+```bash
+date; sudo nmap -sS -p- --min-rate 1000 192.168.56.30; date
+```
+Re-ejecución inmediata del barrido SYN tras confirmar la interfaz enp0s8 en suricata.yaml, generando los registros capturados a partir de las 16:54:19.676845-0500 en /var/log/suricata/eve.json.
+
+**Resultado del ataque:** Nmap completó el escaneo de 65,535 puertos en 17.75 segundos identificando únicamente el puerto 22/tcp abierto (OpenSSH 8.9p1 Ubuntu 3ubuntu0.18) y 65534 puertos cerrados (reset). El barrido ICMP completó 10 de 10 paquetes sin pérdida (0% packet loss).
 
 > Evidencia: `evidence/01-nmap-ejecucion.png`
 
@@ -72,28 +75,28 @@ ping -c 10 192.168.56.30
 
 | Fuente | Regla / Firma | ¿Se generó? | Observaciones |
 |---|---|---|---|
-| Suricata | Regla local - "Posible escaneo SYN interno" (SID propio, ver [03 - Configuración](../../docs/03-configuracion.md#8-suricata-reglas-locales)) | [Sí/No] | Verifica el SID real con `grep sid /var/lib/suricata/rules/local.rules` |
-| Suricata | Regla local - "ICMP Echo interno" (si se ejecutó el paso 4.3) | [Sí/No] | |
-| Wazuh | Regla derivada de `eve.json` que consume la alerta de Suricata | [Sí/No] | Verifica el ID real en el dashboard; puede variar según la versión del ruleset de Wazuh para Suricata |
-
-> Como se documentó en el troubleshooting, las reglas **comunitarias** de Emerging Threats no deberían alertar aquí (tráfico `HOME_NET → HOME_NET`). Si llegara a aparecer alguna, es útil anotarlo como hallazgo adicional.
+| Suricata | sid:9000001 - LAB - Posible escaneo SYN interno | Sí |4,367 alertas (threshold: type threshold, track by_src, count 15, seconds 5) |
+| Suricata | sid:9999991 - ET SCAN Possible Nmap SYN Scan Detected | Sí | 3 alertas consolidadas durante el escaneo SYN |
+| Suricata | sid:9000002 - LAB - Ping ICMP interno detectado | Sí | 10 alertas (1 por cada paquete ICMP Echo Request de ping -c 10) |
+| Suricata | sid:9999992 - SURICATA IDS - Ping ICMP detectado en laboratorio | Sí | 10 alertas (firma duplicada de laboratorio activa en reglas) |
+| Wazuh | Ingesta de eve.json (grupo suricata) | Sí | 4,390 eventos indexados en Wazuh Threat Hunting para data.src_ip: "192.168.56.40" |
 
 ### 5.2 Tiempo de detección
 
-- Inicio del escaneo: `[HH:MM:SS]`
-- Primera alerta: `[HH:MM:SS]`
-- **Tiempo hasta la detección:** [Completar]
+- **Inicio de la corrida verificada (nmap -sS):** 16:54:19
+- **Primera alerta registrada en Suricata (eve.json)**: `16:54:19.676845-0500` (sid:9999991) y `16:54:19.677948-0500` (sid:9000001)
+- **Tiempo hasta la detección**: Detección en tiempo real (< 1 segundo en Suricata e indexación inmediata en Wazuh Dashboard)
 
 > Evidencia: `evidence/02-alertas-dashboard.png`
 
 ## 6. Análisis
 
-- **¿Qué ocurrió?** [Completar: resumen del volumen de paquetes, puertos objetivo, patrón temporal del escaneo]
-- **¿Cómo se identificó?** [Completar: qué regla local disparó la alerta y por qué coincide con el patrón de un escaneo SYN]
+- **¿Qué ocurrió?** Desde 192.168.56.40 se lanzó un escaneo TCP SYN de alta velocidad (--min-rate 1000) contra todos los puertos de 192.168.56.30, seguido de enumeración de versiones (-sV -sC) sobre los puertos 22 y 80 y un barrido ICMP de 10 paquetes.
+- **¿Cómo se identificó?** Suricata inspeccionó el tráfico en la interfaz enp0s8, activando la regla local sid:9000001 al superarse el umbral de 15 paquetes SYN en 5 segundos desde el mismo origen, y envió las alertas en formato JSON (eve.json) hacia el Wazuh Manager.
 - **Consulta utilizada en el dashboard:**
 
 ```
-agent.name: "linux-endpoint" and data.srcip: "192.168.56.40"
+agent.name: "linux-endpoint" and data.src_ip: "192.168.56.40"
 ```
 
 - **Logs fuente revisados:** `/var/log/suricata/eve.json` en `linux-endpoint`.
@@ -102,26 +105,31 @@ agent.name: "linux-endpoint" and data.srcip: "192.168.56.40"
 | Tipo | Valor |
 |---|---|
 | IP origen | 192.168.56.40 |
-| Puertos objetivo | [Completar: rango o lista] |
-| Patrón | Escaneo SYN de alta velocidad |
+| Puertos objetivo | 1-65535/tcp (servicio expuesto identificado: 22/tcp) |
+| Patrón | Ráfaga de paquetes TCP SYN (flags:S) desde puerto origen 42503 a múltiples puertos destino y 10 sondas ICMP Echo Request |
 
-- **¿Hubo compromiso?** [Completar: normalmente no, un escaneo es reconocimiento, no explotación — pero confírmalo según lo observado]
+- **¿Hubo compromiso?** No. La actividad corresponde exclusivamente a reconocimiento activo (T1046) sin intentos de autenticación ni explotación.
 
 ## 7. Respuesta y mitigación
 
 | Fase | Acción realizada |
 |---|---|
-| **Contención** | [Completar: por ejemplo, bloqueo de la IP origen a nivel de firewall tras el umbral de la regla] |
+| **Contención** | Monitoreo y correlación en SIEM; en un entorno productivo puede enlazarse la alerta de Suricata con Active Response (firewall-drop) para bloquear escaneos agresivos |
 | **Erradicación** | No aplica (el reconocimiento por sí solo no deja artefactos que remover) |
 | **Recuperación** | No aplica |
-| **Prevención** | Limitar servicios expuestos al mínimo necesario; considerar un IDS/IPS en modo bloqueo para escaneos agresivos; segmentar la red para reducir la superficie visible desde un host comprometido |
+| **Prevención** | Reducir superficie de exposición dejando solo 22/tcp accesible desde subredes administrativas mediante firewall (ufw/iptables) y ajustar el umbral de alertas de Suricata para evitar saturación del SIEM |
 
 ## 8. Evaluación de la detección
 
-- **Verdaderos positivos:** [Completar]
-- **Falsos positivos observados:** [Completar: un escaneo ligero de un solo puerto podría no generar alerta si el `threshold` de la regla es alto — anota si fue el caso]
-- **Brechas de detección:** [Completar: por ejemplo, un escaneo lento tipo `-T1`/`-T0` de Nmap probablemente evada el `threshold` configurado en la regla local; vale la pena probarlo como variante de este mismo caso]
-- **Mejoras propuestas:** [Completar]
+- **Verdaderos positivos:** Suricata y Wazuh detectaron con precisión el escaneo SYN interno (sid:9000001 y 9999991) y el barrido ICMP (sid:9000002 y 9999992) en menos de 1 segundo.
+- **Falsos positivos observados:** generó 4,367 alertas en un solo barrido -p- debido a que threshold: type threshold en Suricata emite una alerta por cada paquete coincidente una vez superado el umbral de 15 dentro de 5 segundos.
+
+Existen reglas ICMP redundantes (sid:9000002 y sid:9999992) que duplicaron las 10 alertas de ping (20 eventos en total).
+- **Brechas de detección:** Un escaneo sigiloso y lento (nmap -T0 o -T1, menos de 15 paquetes cada 5 segundos) evadiría el umbral actual de sid:9000001.
+- **Mejoras propuestas:** * Cambiar type threshold por type limit (o type both) en sid:9000001 para emitir una única alerta consolidada cada 60 segundos por IP origen y evitar fatiga de alertas.
+Eliminar las reglas duplicadas sid:9999991 y sid:9999992 dejando únicamente las firmas canónicas 9000001 y 9000002 en local.rules.
+
+
 
 ## 9. Evidencias
 
@@ -133,8 +141,8 @@ agent.name: "linux-endpoint" and data.srcip: "192.168.56.40"
 
 ## 10. Lecciones aprendidas
 
-- [Completar tras ejecutar: por ejemplo, si el `threshold` definido en la regla local resultó adecuado, o si hubo que ajustarlo]
-- [Completar: diferencia observada, si la hay, entre el escaneo `-sS` y el `-sV -sC` en cuanto a volumen de alertas]
+- En Suricata, type threshold alerta por cada paquete posterior al umbral dentro de la ventana temporal, mientras que type both o type limit consolidan la detección; elegir el modificador correcto evita inundar el índice de Wazuh con miles de eventos redundantes.
+- Mantener el servicio NTP activo en todas las VMs (timedatectl set-ntp true) garantiza que las mediciones de latencia entre atacante, sensor IDS y SIEM sean auditables al segundo.
 
 ## 11. Referencias
 
