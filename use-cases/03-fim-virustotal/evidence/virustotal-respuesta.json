@@ -1,0 +1,62 @@
+{
+    "timestamp": "2026-12-03T21:33:17.461-0500",
+    "rule": {
+        "level": 12,
+        "description": "VirusTotal: Alert - /root/eicar-test.txt - 65 engines detected this file",
+        "id": "87105",
+        "mitre": {
+            "id": [
+                "T1203"
+            ],
+            "tactic": [
+                "Execution"
+            ],
+            "technique": [
+                "Exploitation for Client Execution"
+            ]
+        },
+        "firedtimes": 1,
+        "mail": true,
+        "groups": [
+            "virustotal"
+        ],
+        "pci_dss": [
+            "10.6.1",
+            "11.4"
+        ],
+        "gdpr": [
+            "IV_35.7.d"
+        ]
+    },
+    "agent": {
+        "id": "001",
+        "name": "linux-endpoint",
+        "ip": "192.168.56.30"
+    },
+    "manager": {
+        "name": "wazuh-server"
+    },
+    "id": "1796351597.32027",
+    "decoder": {
+        "name": "json"
+    },
+    "data": {
+        "virustotal": {
+            "found": "1",
+            "malicious": "1",
+            "source": {
+                "alert_id": "1796351592.29407",
+                "file": "/root/eicar-test.txt",
+                "md5": "44d88612fea8a8f36de82e1278abb02f",
+                "sha1": "3395856ce81f2b7382dee72602f798b642f14140"
+            },
+            "sha1": "3395856ce81f2b7382dee72602f798b642f14140",
+            "scan_date": "2026-12-04 02:23:22",
+            "positives": "65",
+            "total": "67",
+            "permalink": "https://www.virustotal.com/gui/file/275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f/detection/f-275a021bbfb6489e54d471899f7db9d1663fc695ec2fe2a2c4538aabf651fd0f-1796351002"
+        },
+        "integration": "virustotal"
+    },
+    "location": "virustotal"
+}
