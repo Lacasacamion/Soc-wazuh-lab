@@ -1,0 +1,6 @@
+Dec  7 13:33:53 linux-endpoint sudo: linux-endpoint : TTY=pts/0 ; PWD=/home/linux-endpoint ; USER=root ; COMMAND=/usr/bin/tee /etc/sudoers.d/lab-privesc
+Dec  7 13:33:53 linux-endpoint sudo: pam_unix(sudo:session): session opened for user root(uid=0) by linux-endpoint(uid=1000)
+Dec  7 13:33:53 linux-endpoint sudo: pam_unix(sudo:session): session closed for user root
+Dec  7 13:41:03 linux-endpoint sudo: linux-endpoint : TTY=pts/0 ; PWD=/home/linux-endpoint ; USER=root ; COMMAND=/usr/bin/find . -exec /bin/bash -p ; -quit
+Dec  7 13:41:03 linux-endpoint sudo: pam_unix(sudo:session): session opened for user root(uid=0) by linux-endpoint(uid=1000)
+Dec  7 13:41:40 linux-endpoint sudo: pam_unix(sudo:session): session closed for user root
