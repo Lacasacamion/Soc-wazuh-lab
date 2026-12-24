@@ -21,10 +21,10 @@ El entorno virtualizado simula una red corporativa monitorizada frente a escenar
 | ID | Escenario de Ataque | Técnica MITRE ATT&CK | Documentación del Caso | Informe SOC (IR) |
 | :--- | :--- | :--- | :--- | :--- |
 | **UC-01** | Fuerza Bruta sobre servicio SSH | `T1110.001` - Password Guessing | [Ver Caso 01](use-cases/01-ssh-brute-force/README.md) | [IR-001](incident-reports/IR-001-ssh-brute-force.md) |
-| **UC-02** | Reconocimiento y Escaneo de Red (Nmap) | `T1046` - Network Service Discovery | [Ver Caso 02](use-cases/02-escaneo-nmap/) | *En progreso* |
-| **UC-03** | Ejecución de PowerShell Sospechoso | `T1059.001` - PowerShell | [Ver Caso 03](use-cases/03-powershell-sospechoso/) | *En progreso* |
+| **UC-02** | Reconocimiento y Escaneo de Red (Nmap) | `T1046` - Network Service Discovery | [Ver Caso 02](use-cases/02-escaneo-nmap/) |No requiere |
+| **UC-03** | Integracion de archvos con VirusTotal | `T1565.001` - Stored Data Manipulation | [Ver Caso 03](use-cases/03-fim-virustotal/) | No requiere |
+| **UC-04** | Escalada de privilegios(NOPASSWD) | `T1548.003` - Abuse Elevation Control Mechanism: Sudo and Sudo Caching | [Ver Caso 04](use-cases/04-escalacion-privilegios/) | [IR-002](incident-reports/IR-002-privesc-sudo.md) |
 
- *Ver matriz completa de cobertura en: [`detections/mitre-mapping.md`](detections/mitre-mapping.md)*
 
 ---
 
